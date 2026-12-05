@@ -75,13 +75,12 @@ related_formalizations:
       pull request 8459). Not compared with this one.
 automation:
   methods:
-    - method: other
+    - method: agent
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
       tool_setup: >-
-        Proof development (the 67 proof modules, in QuantQJ/weil-gaussian-lean). The author's
-        acknowledgement for that development: "The Lean development and this note were prepared
-        with the assistance of AI systems; every formal statement is checked by the Lean kernel."
-        <<OWNER: name the AI systems and how they were used, and replace `other` by the closest of
-        manual / copilot / agent / autonomous>>
+        Proof development (the 67 proof modules, in QuantQJ/weil-gaussian-lean): AI coding agents
+        working in a local Lean 4 / Mathlib checkout, directed by the author.
     - method: agent
       models:
         - Claude Fable 5.2
@@ -90,7 +89,9 @@ automation:
         Packaging only: the scripted port of the 67 modules to Lean's module system (PORTING.md),
         Challenge.lean, Solution.lean, Statements.lean, Verify.lean, the metadata files and the
         build record in verification/.
-  notes: "<<OWNER: overall account of the production process and of human review>>"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI coding agents and
+    compiled locally.
 status:
   scope: >-
     One theorem, RiemannHypothesis.weil_positivity_criterion, both directions.
@@ -119,11 +120,14 @@ fidelity:
     real-valued smooth compactly supported test functions, the two vanishing conditions written as
     integrals against exp(x/2) and exp(-x/2).
 review:
-  status: "<<OWNER: one of unchecked / agent-reviewed / self-assessed / peer-reviewed / author-verified, or a short accurate description>>"
+  status: "self-assessed"
+  reviewers:
+    - "none"
   notes: >-
     Mechanical checks recorded in verification/: full build, axioms of the theorem, comparison of
     the Challenge text with the upstream file, comparison of the elaborated Challenge and Solution
-    statements. Comparator itself was not run locally.
+    statements. Comparator itself was not run locally. The Lean proof has not been reviewed by a
+    third party.
 acknowledgements: >-
   Built on Lean 4 and Mathlib. The statement is from google-deepmind/formal-conjectures
   (Apache-2.0, The Formal Conjectures Authors).
