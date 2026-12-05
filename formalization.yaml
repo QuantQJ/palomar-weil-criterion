@@ -55,7 +55,8 @@ related_formalizations:
     note: >-
       Source of the statement. The definitions weilArchimedean, weilNonArchimedean, IsTestFunction
       and the statement weil_positivity_criterion (lines 148-177) are copied into Challenge.lean;
-      the attribute line of the theorem is omitted and the import is Mathlib.
+      the attribute line of the theorem is omitted, the import is Mathlib, and the docstring of
+      IsTestFunction is reworded (the definition itself is unchanged).
   - id: https://github.com/QuantQJ/weil-gaussian-lean/tree/4c72ebdd5a530f2b1439dd09662f430ac305eac0
     relationship: adapts
     note: >-
@@ -115,7 +116,8 @@ status:
 fidelity:
   divergences: >-
     None relative to the formal-conjectures statement: the three definitions and the theorem
-    statement are copied character for character. Relative to the informal criterion, the choices
+    statement are copied character for character; only the docstring of IsTestFunction differs,
+    stating the two exponential moment conditions and the imaginary arguments ±i/2. Relative to the informal criterion, the choices
     are those of formal-conjectures and are described in the theorem's docstring: additive form,
     real-valued smooth compactly supported test functions, the two vanishing conditions written as
     integrals against exp(x/2) and exp(-x/2).

@@ -43,9 +43,11 @@ noncomputable def weilArchimedean (f : ℝ → ℝ) : ℝ :=
 noncomputable def weilNonArchimedean (p : ℕ) (f : ℝ → ℝ) : ℝ :=
     log p * ∑' m : ℕ, exp (-(m + 1) * log p / 2) * (f ((m + 1) * log p) + f (-(m + 1) * log p))
 
-/-- The additive condition on test functions. The property in [Co26] that $\hat{g}(\pm i/2) = 0$,
-where $\hat{g}$ is the Mellin transform, corresponds to the vanishing of the Fourier transform
-at $\pm 1/2$. -/
+/-- The additive condition on test functions: the two exponential moments
+$\int g(x) e^{x/2}\,dx$ and $\int g(x) e^{-x/2}\,dx$ vanish. This is the property in [Co26] that
+$\hat{g}(\pm i/2) = 0$, where $\hat{g}$ is the Mellin transform; after $x = e^u$, and with the
+convention $\mathrm{ft}\, g(z) = \int g(u) e^{izu}\,du$, it says that the Fourier transform of $g$
+vanishes at the imaginary arguments $z = \pm i/2$. -/
 def IsTestFunction (g : ℝ → ℝ) : Prop := ∫ x, g x * exp (x / 2) = 0 ∧ ∫ x, g x * exp (-x / 2) = 0
 
 /-- **Weil's Positivity Criterion**. The Riemann Hypothesis is equivalent to the non-positivity of
