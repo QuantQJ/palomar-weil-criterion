@@ -116,7 +116,7 @@ build.
 
 ## Authorship
 
-James C. Kerr (GitHub: QuantQJ). The Lean development was prepared with the assistance of AI
+James Campbell Ross Stuart Kerr (GitHub: QuantQJ). The Lean development was prepared with the assistance of AI
 systems; every formal statement is checked by the Lean kernel. The port to the module system and
 the packaging files of this repository were produced with an AI coding agent (Claude Code).
 

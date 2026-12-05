@@ -19,9 +19,9 @@ project:
     statement weil_positivity_criterion_rhs of the same file, which is equivalent to the Riemann
     hypothesis, is not proved.
   authors:
-    - James C. Kerr
+    - James Campbell Ross Stuart Kerr
   responsible_maintainers:
-    - James C. Kerr
+    - James Campbell Ross Stuart Kerr
   license: Apache-2.0
 classification:
   arxiv:
