@@ -1,4 +1,4 @@
-# weil-criterion-palomar
+# palomar-weil-criterion
 
 A Lean 4 / Mathlib proof of Weil's positivity criterion for the Riemann hypothesis, in the form
 stated in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
