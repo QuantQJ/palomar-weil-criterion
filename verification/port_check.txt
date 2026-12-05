@@ -1,0 +1,5 @@
+closure of FleetWeilRH in source: 67 modules, 17256 lines
+top-level .lean files here: 71 | not in closure and not own: [] | closure modules missing here: []
+files that differ from source after undoing the port: []
+.lean files: 73 | without module header: [] | over 10,000 lines: [] | longest: 828 lines
+keyword hits outside comments: [('Challenge.lean', 'sorry')]

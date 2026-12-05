@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Weil's positivity criterion for the Riemann hypothesis"
+  description: >-
+    A Lean 4 / Mathlib proof of Weil's positivity criterion for the Riemann hypothesis, in the form
+    stated in google-deepmind/formal-conjectures as RiemannHypothesis.weil_positivity_criterion
+    (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean). The theorem: the Riemann
+    hypothesis (Mathlib's RiemannHypothesis) holds if and only if, for every smooth compactly
+    supported real function g on the real line whose integrals against exp(x/2) and exp(-x/2)
+    vanish, the function f = g * g(-.) (convolution) satisfies
+    W_arch(f) + sum over primes p of W_p(f) <= 0, where W_arch and W_p are the additive
+    archimedean and non-archimedean Weil factors defined in that file. Both directions are
+    proved. The proof establishes an explicit formula relating the sum of
+    ft g(t) ft g(-t) over the nontrivial zeros 1/2 + it of the Riemann zeta function, with
+    multiplicity, to minus the left-hand side above; under the Riemann hypothesis each term is a
+    squared modulus, and conversely a zero off the critical line is excluded by testing the
+    inequality on translates of one function and integrating against Gaussians. The one-sided
+    statement weil_positivity_criterion_rhs of the same file, which is equivalent to the Riemann
+    hypothesis, is not proved.
+  authors:
+    - James C. Kerr
+  responsible_maintainers:
+    - James C. Kerr
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11M26
+    - 11M06
+sources:
+  - title: "The Riemann Hypothesis: Past, Present and a Letter Through Time"
+    authors:
+      - Alain Connes
+    id: arXiv:2602.04022
+    type: paper
+    location: "§4"
+    relationship: formalizes
+    note: >-
+      Reference given by google-deepmind/formal-conjectures for the statement. The Lean statement
+      proved here is the one written in that repository: the additive form of the criterion (via
+      x = e^u) for real-valued, smooth, compactly supported test functions. The Lean proof was
+      written against that formal statement and is outlined in README.md.
+  - title: "Sur les \"formules explicites\" de la théorie des nombres premiers"
+    authors:
+      - André Weil
+    type: paper
+    location: "Comm. Sém. Math. Univ. Lund, Tome Suppl. (1952), 252-265"
+    relationship: background
+    note: Original source of the explicit formula and of the positivity criterion.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean
+    relationship: builds-on
+    note: >-
+      Source of the statement. The definitions weilArchimedean, weilNonArchimedean, IsTestFunction
+      and the statement weil_positivity_criterion (lines 148-177) are copied into Challenge.lean;
+      the attribute line of the theorem is omitted and the import is Mathlib.
+  - id: https://github.com/QuantQJ/weil-gaussian-lean/tree/4c72ebdd5a530f2b1439dd09662f430ac305eac0
+    relationship: adapts
+    note: >-
+      Source of the proof, by the same author. The 67 modules in the import closure of FleetWeilRH
+      are ported here to Lean's module system with no change to statements or proofs (PORTING.md).
+  - id: https://doi.org/10.5281/zenodo.23494393
+    relationship: independent
+    note: >-
+      C.-K. Lin, Formalizing Weil's Explicit Formula and Positivity Criterion for the Riemann
+      Hypothesis in Lean (2026-10-20). An earlier Lean formalization of the explicit formula and
+      the positivity criterion for a different class of test functions. Not compared in Lean with
+      the statement proved here.
+  - id: https://github.com/ChironTheCentaur/rh-lab-rh-criteria
+    relationship: independent
+    note: >-
+      Contains another Lean proof of the same formal-conjectures statement (formal-conjectures
+      pull request 8459). Not compared with this one.
+automation:
+  methods:
+    - method: other
+      tool_setup: >-
+        Proof development (the 67 proof modules, in QuantQJ/weil-gaussian-lean). The author's
+        acknowledgement for that development: "The Lean development and this note were prepared
+        with the assistance of AI systems; every formal statement is checked by the Lean kernel."
+        <<OWNER: name the AI systems and how they were used, and replace `other` by the closest of
+        manual / copilot / agent / autonomous>>
+    - method: agent
+      models:
+        - Claude Fable 5.2
+      framework: Claude Code
+      tool_setup: >-
+        Packaging only: the scripted port of the 67 modules to Lean's module system (PORTING.md),
+        Challenge.lean, Solution.lean, Statements.lean, Verify.lean, the metadata files and the
+        build record in verification/.
+  notes: "<<OWNER: overall account of the production process and of human review>>"
+status:
+  scope: >-
+    One theorem, RiemannHypothesis.weil_positivity_criterion, both directions.
+    weil_positivity_criterion_rhs and the other criteria of the formal-conjectures file are out of
+    scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: RiemannHypothesis.weil_positivity_criterion
+      file: Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    None relative to the formal-conjectures statement: the three definitions and the theorem
+    statement are copied character for character. Relative to the informal criterion, the choices
+    are those of formal-conjectures and are described in the theorem's docstring: additive form,
+    real-valued smooth compactly supported test functions, the two vanishing conditions written as
+    integrals against exp(x/2) and exp(-x/2).
+review:
+  status: "<<OWNER: one of unchecked / agent-reviewed / self-assessed / peer-reviewed / author-verified, or a short accurate description>>"
+  notes: >-
+    Mechanical checks recorded in verification/: full build, axioms of the theorem, comparison of
+    the Challenge text with the upstream file, comparison of the elaborated Challenge and Solution
+    statements. Comparator itself was not run locally.
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The statement is from google-deepmind/formal-conjectures
+  (Apache-2.0, The Formal Conjectures Authors).

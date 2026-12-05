@@ -1,0 +1,18 @@
+$ grep -rnwE "sorry|axiom|native_decide|admit" --include="*.lean" . (excluding .lake)
+ZeroDensityUnconditional.lean:24:project's own standard-axiom theorems.
+ZeroDensityUnconditional.lean:26:No `sorry`, no custom axioms.
+TraceInterface.lean:37:No `sorry`, no custom axioms.
+LeftLineBound.lean:25:**Proven unconditionally (no `sorry`, no custom axioms, no hypotheses):**
+FiniteZeros.lean:29:Nothing about the *location* of the zeros is claimed. No `sorry`, no axioms,
+ExplicitFormula.lean:36:No `sorry`, no custom axioms.
+ZetaGrowthEM3.lean:33:equation.  No `sorry`, no hypotheses, no axioms beyond Mathlib's standard three.
+SegmentBoundUnconditional.lean:21:project's own standard-axiom theorems. No `sorry`, no custom axioms.
+ZerosCountable.lean:32:Nothing about the *location* of the zeros is claimed. No `sorry`, no axioms.
+ExplicitFormulaZeroSide.lean:66:No `sorry`, no custom axioms.
+ZetaGrowth.lean:33:Every theorem is unconditional: no `sorry`, no hypotheses, no axioms beyond Mathlib's
+PrimeSideLaplace.lean:34:this file is the arithmetic half only. No `sorry`, no custom axioms.
+ZetaConj.lean:27:Nothing is assumed; nothing is left unproven. No `sorry`, no axioms.
+Reduction.lean:46:No `sorry`, no custom axioms.
+HorizontalVanishingSeq.lean:39:No `sorry`, no custom axioms.
+Challenge.lean:77:  sorry
+TestFunctions.lean:40:No `sorry`, no custom axioms.
